@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Performance Analyzer | Operators &amp; Strings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       1. PROJECT TITLE & INTRODUCTION
+  ============================================================ -->
+  <header class="hero" id="top">
+    <div class="container">
+      <p class="eyebrow">JavaScript Classroom Project</p>
+      <h1>📘 Smart Student Performance Analyzer</h1>
+      <p class="subtitle">
+        A beginner-friendly dashboard that analyses student marks and, at the same time,
+        demonstrates <strong>Topic 4: Operators</strong> and
+        <strong>Topic 5: Strings &amp; Template Literals</strong> with real, working code.
+      </p>
+      <div class="hero-badges">
+        <span class="badge badge-op">Operators</span>
+        <span class="badge badge-str">Strings &amp; Template Literals</span>
+        <span class="badge badge-html">HTML</span>
+        <span class="badge badge-css">CSS</span>
+        <span class="badge badge-js">Vanilla JS</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="counterValue">0</span>
+          <span class="hero-stat-label">Students analysed <small>(increment / decrement demo)</small></span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5</span>
+          <span class="hero-stat-label">Subjects per student</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">500</span>
+          <span class="hero-stat-label">Total marks possible</span>
+        </div>
+      </div>
+      <div class="counter-controls">
+        <button class="btn btn-ghost" onclick="increaseCounter()">studentsAnalyzed++</button>
+        <button class="btn btn-ghost" onclick="decreaseCounter()">studentsAnalyzed--</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Simple navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <span class="nav-brand">SSPA</span>
+      <div class="nav-links">
+        <a href="#analyze">Analyze</a>
+        <a href="#result">Result</a>
+        <a href="#names">Name Analysis</a>
+        <a href="#search">Search</a>
+        <a href="#lab">Operator Lab</a>
+        <a href="#concepts">Concepts Explained</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ============================================================
+         2. STUDENT INFORMATION FORM + 5 SUBJECT MARK FIELDS
+    ============================================================ -->
+    <section class="panel" id="analyze">
+      <div class="panel-head">
+        <h2>1 · Student Information &amp; Marks</h2>
+        <p>Enter a name and five subject marks (each out of 100), then press
+          <em>Calculate Performance</em>.</p>
+      </div>
+
+      <form class="student-form" onsubmit="return false;">
+        <div class="field field-full">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="e.g. Aarav Sharma" autocomplete="off" />
+          <small>The name is cleaned with <code>trim()</code> and <code>replaceAll()</code> before use.</small>
+        </div>
+
+        <div class="field">
+          <label for="markEnglish">English</label>
+          <input type="number" id="markEnglish" min="0" max="100" placeholder="0 – 100" />
+        </div>
+        <div class="field">
+          <label for="markMathematics">Mathematics</label>
+          <input type="number" id="markMathematics" min="0" max="100" placeholder="0 – 100" />
+        </div>
+        <div class="field">
+          <label for="markScience">Science</label>
+          <input type="number" id="markScience" min="0" max="100" placeholder="0 – 100" />
+        </div>
+        <div class="field">
+          <label for="markComputer">Computer Science</label>
+          <input type="number" id="markComputer" min="0" max="100" placeholder="0 – 100" />
+        </div>
+        <div class="field">
+          <label for="markSocial">Social Studies</label>
+          <input type="number" id="markSocial" min="0" max="100" placeholder="0 – 100" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="calculatePerformance()">⚡ Calculate Performance</button>
+          <button class="btn btn-secondary" onclick="loadSample()">🧩 Load Sample Student</button>
+          <button class="btn btn-outline" onclick="resetForm()">↺ Reset</button>
+        </div>
+        <p class="form-message" id="formMessage"></p>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         3. STUDENT RESULT CARD
+    ============================================================ -->
+    <section class="panel" id="result">
+      <div class="panel-head">
+        <h2>2 · Student Result Card</h2>
+        <p>Built with <strong>template literals</strong> (backticks + <code>${ }</code>) and
+          arithmetic, comparison, logical &amp; ternary operators.</p>
+      </div>
+
+      <div class="result-card hidden" id="resultCard">
+        <div id="reportBody"></div>
+      </div>
+      <div class="empty-state" id="emptyState">
+        No result yet — fill the form above and click <strong>Calculate Performance</strong>.
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. NAME ANALYSIS SECTION (Strings)
+    ============================================================ -->
+    <section class="panel" id="names">
+      <div class="panel-head">
+        <h2>3 · Name Analysis <span class="topic-tag tag-str">Strings</span></h2>
+        <p>Every string method below runs on the name typed in the form.</p>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="analyzeName()">🔍 Analyze Name</button>
+        <span class="hint">Tip: type a name (with extra spaces if you like) in section 1 first.</span>
+      </div>
+
+      <div class="name-grid" id="nameResults">
+        <div class="empty-state">Type a student name above and click <strong>Analyze Name</strong>.</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. STUDENT SEARCH SECTION
+    ============================================================ -->
+    <section class="panel" id="search">
+      <div class="panel-head">
+        <h2>4 · Search Student <span class="topic-tag tag-op">in · includes() · ?. · ??</span></h2>
+        <p>Search uses the <code>in</code> operator on the database, <code>includes()</code> on the
+          class list, and optional chaining <code>?.</code> with <code>??</code> for safe display.</p>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Type a student name, e.g. Sneha Iyer" autocomplete="off" />
+        <button class="btn btn-primary" onclick="searchStudent()">🔎 Search</button>
+      </div>
+      <div class="search-result" id="searchResult">
+        <div class="empty-state">Search a name to see its saved report.</div>
+      </div>
+
+      <div class="chip-label">Sample student data (click to search):</div>
+      <div class="chips">
+        <button class="chip" onclick="fillSearch('Aarav Sharma')">Aarav Sharma</button>
+        <button class="chip" onclick="fillSearch('Priya Patel')">Priya Patel</button>
+        <button class="chip" onclick="fillSearch('Rahul Verma')">Rahul Verma</button>
+        <button class="chip" onclick="fillSearch('Sneha Iyer')">Sneha Iyer</button>
+        <button class="chip" onclick="fillSearch('Mohammed Khan')">Mohammed Khan</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. JAVASCRIPT CONCEPTS DEMONSTRATION (Operator Lab)
+    ============================================================ -->
+    <section class="panel panel-dark" id="lab">
+      <div class="panel-head">
+        <h2>5 · Operator Lab <span class="topic-tag tag-op">Live demos</span></h2>
+        <p>These outputs are generated by real expressions inside <code>script.js</code>.
+          Change the student marks and press <em>Calculate</em> to see the logical-operator box update.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-card">
+          <h4>Assignment operators <code>= += -= *= /=</code></h4>
+          <p class="lab-out" id="outAssignment">…</p>
+        </div>
+        <div class="lab-card">
+          <h4>Comparison operators <code>== === != !== &gt; &lt; &gt;= &lt;=</code></h4>
+          <div class="lab-out" id="outComparison">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Logical operators <code>&amp;&amp; || !</code> <small>(uses your last result)</small></h4>
+          <div class="lab-out" id="outLogical">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Increment &amp; decrement <code>++ --</code></h4>
+          <p class="lab-out" id="outIncrement">…</p>
+          <div class="form-actions">
+            <button class="btn btn-ghost" onclick="increaseCounter()">++</button>
+            <button class="btn btn-ghost" onclick="decreaseCounter()">--</button>
+          </div>
+        </div>
+        <div class="lab-card">
+          <h4><code>typeof</code> operator</h4>
+          <div class="lab-out" id="outTypeof">…</div>
+        </div>
+        <div class="lab-card">
+          <h4><code>delete</code> operator</h4>
+          <div class="lab-out" id="outDelete">…</div>
+        </div>
+        <div class="lab-card">
+          <h4><code>in</code> operator</h4>
+          <div class="lab-out" id="outIn">…</div>
+        </div>
+        <div class="lab-card">
+          <h4><code>new</code> operator</h4>
+          <div class="lab-out" id="outNew">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Comma operator <code>,</code></h4>
+          <div class="lab-out" id="outComma">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Spread operator <code>...</code></h4>
+          <div class="lab-out" id="outSpread">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Optional chaining <code>?.</code> &amp; nullish coalescing <code>??</code></h4>
+          <div class="lab-out" id="outSafe">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Operator precedence</h4>
+          <div class="lab-out" id="outPrecedence">…</div>
+        </div>
+        <div class="lab-card">
+          <h4>Type coercion</h4>
+          <div class="lab-out" id="outCoercion">…</div>
+        </div>
+        <div class="lab-card lab-wide">
+          <h4>Strings quick lab <small>(trim · slice · substring · replace · replaceAll · includes · indexOf · startsWith · split · immutability)</small></h4>
+          <div class="lab-out" id="outStrLab">…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. PRESENTATION EXPLANATION SECTION
+    ============================================================ -->
+    <section class="panel" id="concepts">
+      <div class="panel-head">
+        <h2>6 · JavaScript Concepts Explained</h2>
+        <p>Every card shows: <strong>name &amp; symbol → simple meaning → exact code from this project →
+          where it is used → example with output</strong>. Nothing is purely theoretical —
+          each concept powers a real feature above.</p>
+      </div>
+
+      <!-- ==================== PART A : OPERATORS ==================== -->
+      <h3 class="part-title part-a">Part A · Operators</h3>
+
+      <h4 class="cat-title">Arithmetic operators</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">+</span><h4>Addition</h4></header>
+          <p class="meaning">Adds two values and gives the sum. Also joins (concatenates) two strings.</p>
+          <pre><code>let total = 0;
+total += english;      // total = total + english</code></pre>
+          <p class="where"><b>Used in:</b> <code>calculatePerformance()</code> — adds the five subject marks step by step.</p>
+          <p class="demo"><b>Example:</b> <code>78 + 92 + 85 + 90 + 80</code> → <output>423</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">−</span><h4>Subtraction</h4></header>
+          <p class="meaning">Subtracts the right value from the left value.</p>
+          <pre><code>const lostMarks = 500 - total;</code></pre>
+          <p class="where"><b>Used in:</b> result card — shows how many marks the student lost out of 500.</p>
+          <p class="demo"><b>Example:</b> <code>500 - 423</code> → <output>77</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">×</span><h4>Multiplication</h4></header>
+          <p class="meaning">Multiplies two values.</p>
+          <pre><code>const percentage = (total * 100) / 500;</code></pre>
+          <p class="where"><b>Used in:</b> percentage calculation (marks obtained × 100).</p>
+          <p class="demo"><b>Example:</b> <code>423 * 100</code> → <output>42300</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">÷</span><h4>Division</h4></header>
+          <p class="meaning">Divides the left value by the right value.</p>
+          <pre><code>const average = total / 5;          // 5 subjects
+const percentage = (total * 100) / 500;</code></pre>
+          <p class="where"><b>Used in:</b> average marks and percentage in the result card.</p>
+          <p class="demo"><b>Example:</b> <code>423 / 5</code> → <output>84.6</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">%</span><h4>Modulus (remainder)</h4></header>
+          <p class="meaning">Gives the remainder after division. Great for even/odd checks.</p>
+          <pre><code>const parity = total % 2 === 0 ? "even" : "odd";</code></pre>
+          <p class="where"><b>Used in:</b> result card footer — “Total is an even/odd number”.</p>
+          <p class="demo"><b>Example:</b> <code>423 % 2</code> → <output>1</output> (so 423 is odd)</p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Assignment operators</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">=</span><h4>Simple assignment</h4></header>
+          <p class="meaning">Stores the value on the right into the variable on the left.</p>
+          <pre><code>let total = 0;            // start the total at zero
+let studentsAnalyzed = 0; // start the counter at zero</code></pre>
+          <p class="where"><b>Used in:</b> every calculation — variables are given their starting values.</p>
+          <p class="demo"><b>Example:</b> <code>total = 78</code> → <output>total is 78</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">+=</span><h4>Add and assign</h4></header>
+          <p class="meaning">Adds the right value to the variable and stores the new total (shorthand for <code>x = x + y</code>).</p>
+          <pre><code>total += english;                 // keep adding marks
+allStudentNames += ", " + name;    // append a new name (string + operator)</code></pre>
+          <p class="where"><b>Used in:</b> building the total marks; also appends newly analysed names to the class list string.</p>
+          <p class="demo"><b>Example:</b> <code>300 += 123</code> → <output>423</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">−=</span><h4>Subtract and assign</h4></header>
+          <p class="meaning">Subtracts the right value from the variable and stores the result (<code>x = x - y</code>).</p>
+          <pre><code>marks -= 10;   // remove 10 marks as a penalty</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — the assignment chain demo shows a penalty being removed.</p>
+          <p class="demo"><b>Example:</b> <code>120 -= 10</code> → <output>110</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">×=</span><h4>Multiply and assign</h4></header>
+          <p class="meaning">Multiplies the variable by the right value and stores it (<code>x = x * y</code>).</p>
+          <pre><code>marks *= 2;   // double the marks (bonus round)</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — assignment chain demo.</p>
+          <p class="demo"><b>Example:</b> <code>110 *= 2</code> → <output>220</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">÷=</span><h4>Divide and assign</h4></header>
+          <p class="meaning">Divides the variable by the right value and stores it (<code>x = x / y</code>).</p>
+          <pre><code>marks /= 4;   // share the marks across 4 rounds</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — assignment chain demo.</p>
+          <p class="demo"><b>Example:</b> <code>220 /= 4</code> → <output>55</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Comparison operators</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">==</span><h4>Loose equality</h4></header>
+          <p class="meaning">Checks if two values are equal <em>after</em> converting their types (type coercion).</p>
+          <pre><code>"50" == 50    // true — string is converted to number first</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — compared side-by-side with <code>===</code> to show the difference.</p>
+          <p class="demo"><b>Example:</b> <code>"50" == 50</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">===</span><h4>Strict equality</h4></header>
+          <p class="meaning">Checks value <strong>and</strong> type — no conversion happens.</p>
+          <pre><code>const allPassed = fails === 0;   // fails must be the NUMBER 0
+const parity = total % 2 === 0;   // remainder must be the NUMBER 0</code></pre>
+          <p class="where"><b>Used in:</b> result card — “distinction” badge requires exactly zero failed subjects.</p>
+          <p class="demo"><b>Example:</b> <code>"50" === 50</code> → <output>false</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">!=</span><h4>Loose inequality</h4></header>
+          <p class="meaning">True when values are not equal after type conversion.</p>
+          <pre><code>"50" != 50    // false — they become equal after conversion</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — shown next to <code>!==</code> to compare both.</p>
+          <p class="demo"><b>Example:</b> <code>"50" != 60</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">!==</span><h4>Strict inequality</h4></header>
+          <p class="meaning">True when value <em>or</em> type is different — the safe, modern choice.</p>
+          <pre><code>const namePresent = cleanName !== "";   // name must not be empty</code></pre>
+          <p class="where"><b>Used in:</b> form validation — blocks calculation when the name box is empty.</p>
+          <p class="demo"><b>Example:</b> <code>"50" !== 50</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">&gt;</span><h4>Greater than</h4></header>
+          <p class="meaning">True when the left value is bigger than the right value.</p>
+          <pre><code>const topScore = total &gt; 450;</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab comparisons and grade thinking (“above 90?”).</p>
+          <p class="demo"><b>Example:</b> <code>90 &gt; 85</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">&lt;</span><h4>Less than</h4></header>
+          <p class="meaning">True when the left value is smaller than the right value.</p>
+          <pre><code>const fails = (english &lt; 40) + (mathematics &lt; 40) + …;</code></pre>
+          <p class="where"><b>Used in:</b> result card — counts subjects scored below 40 (booleans become 1 / 0).</p>
+          <p class="demo"><b>Example:</b> <code>42 &lt; 40</code> → <output>false</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">&gt;=</span><h4>Greater than or equal</h4></header>
+          <p class="meaning">True when the left value is bigger than <em>or exactly equal to</em> the right.</p>
+          <pre><code>const grade = percentage &gt;= 90 ? "A+"
+             : percentage &gt;= 80 ? "A" …</code></pre>
+          <p class="where"><b>Used in:</b> the whole grade scale in the result card.</p>
+          <p class="demo"><b>Example:</b> <code>90 &gt;= 90</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">&lt;=</span><h4>Less than or equal</h4></header>
+          <p class="meaning">True when the left value is smaller than <em>or exactly equal to</em> the right.</p>
+          <pre><code>const inRange = mark &gt;= 0 &amp;&amp; mark &lt;= 100;</code></pre>
+          <p class="where"><b>Used in:</b> validation — every mark must be between 0 and 100.</p>
+          <p class="demo"><b>Example:</b> <code>75 &lt;= 75</code> → <output>true</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Logical operators</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">&amp;&amp;</span><h4>Logical AND</h4></header>
+          <p class="meaning">True only when <strong>both</strong> sides are true.</p>
+          <pre><code>const ready = namePresent &amp;&amp; marksPresent &amp;&amp; marksInRange;
+const distinction = percentage &gt;= 75 &amp;&amp; fails === 0;</code></pre>
+          <p class="where"><b>Used in:</b> form validation (all three conditions must pass) and the Distinction badge.</p>
+          <p class="demo"><b>Example:</b> <code>true &amp;&amp; false</code> → <output>false</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">||</span><h4>Logical OR</h4></header>
+          <p class="meaning">True when <strong>at least one</strong> side is true.</p>
+          <pre><code>const needsAttention = !passed || fails &gt; 0;</code></pre>
+          <p class="where"><b>Used in:</b> result card remark — warns when the student failed <em>or</em> has subjects below 40.</p>
+          <p class="demo"><b>Example:</b> <code>false || true</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">!</span><h4>Logical NOT</h4></header>
+          <p class="meaning">Flips the value: true becomes false and false becomes true.</p>
+          <pre><code>const passed = percentage &gt;= 40;
+const failed = !passed;</code></pre>
+          <p class="where"><b>Used in:</b> result card status (PASS / FAIL) and validation error handling.</p>
+          <p class="demo"><b>Example:</b> <code>!(5 &gt; 3)</code> → <output>false</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Increment &amp; decrement</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">++</span><h4>Increment</h4></header>
+          <p class="meaning">Increases a number variable by 1.</p>
+          <pre><code>studentsAnalyzed++;   // one more student analysed</code></pre>
+          <p class="where"><b>Used in:</b> hero counter — every <em>Calculate Performance</em> click adds 1. The <code>++</code> button does the same.</p>
+          <p class="demo"><b>Example:</b> <code>0</code> → <code>++</code> → <output>1</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">--</span><h4>Decrement</h4></header>
+          <p class="meaning">Decreases a number variable by 1.</p>
+          <pre><code>studentsAnalyzed--;
+studentsAnalyzed = studentsAnalyzed &lt; 0 ? 0 : studentsAnalyzed; // never below 0</code></pre>
+          <p class="where"><b>Used in:</b> hero counter <code>--</code> button — removes one from the count (clamped at 0).</p>
+          <p class="demo"><b>Example:</b> <code>3</code> → <code>--</code> → <output>2</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Conditional (ternary) operator</h4>
+      <div class="concept-grid">
+        <article class="concept-card concept-wide">
+          <header><span class="symbol">?:</span><h4>Ternary conditional</h4></header>
+          <p class="meaning">A one-line if/else: <code>condition ? valueIfTrue : valueIfFalse</code>.
+            It is the <em>only</em> decision maker in this project (no if/else statements).</p>
+          <pre><code>const status = percentage &gt;= 40 ? "PASS ✅" : "FAIL ❌";
+
+const grade = percentage &gt;= 90 ? "A+"
+             : percentage &gt;= 80 ? "A"
+             : percentage &gt;= 70 ? "B+"
+             : percentage &gt;= 60 ? "B"
+             : percentage &gt;= 50 ? "C"
+             : percentage &gt;= 40 ? "D" : "F";</code></pre>
+          <p class="where"><b>Used in:</b> PASS/FAIL status, the whole grade scale, search results, validation messages and even the even/odd parity note.</p>
+          <p class="demo"><b>Example:</b> <code>84.6 &gt;= 40 ? "PASS" : "FAIL"</code> → <output>PASS ✅</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Other operators</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">typeof</span><h4>Type of</h4></header>
+          <p class="meaning">Returns the data type of a value as a string.</p>
+          <pre><code>typeof percentage   // "number"
+typeof cleanName    // "string"</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — proves marks are numbers and names are strings.</p>
+          <p class="demo"><b>Example:</b> <code>typeof "Aarav"</code> → <output>"string"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">delete</span><h4>Delete</h4></header>
+          <p class="meaning">Removes a property from an object.</p>
+          <pre><code>const temp = { name: "Test", bonus: 5 };
+delete temp.bonus;
+// "bonus" in temp → false</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — clears a temporary bonus field after a demo calculation.</p>
+          <p class="demo"><b>Example:</b> <code>delete temp.bonus</code> → <output>true, property gone</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">in</span><h4>In</h4></header>
+          <p class="meaning">Checks whether a key exists inside an object.</p>
+          <pre><code>const exactHit = searchKey in studentDatabase;</code></pre>
+          <p class="where"><b>Used in:</b> the Search section — tells us if a student report exists.</p>
+          <p class="demo"><b>Example:</b> <code>"SNEHA IYER" in studentDatabase</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">new</span><h4>New</h4></header>
+          <p class="meaning">Creates a fresh object from a constructor (here, a Date object).</p>
+          <pre><code>const reportTime = new Date().toLocaleString();</code></pre>
+          <p class="where"><b>Used in:</b> every generated report shows the date/time it was created.</p>
+          <p class="demo"><b>Example:</b> <code>new Date()</code> → <output>11/12/2026, 10:30:00 am</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">,</span><h4>Comma operator</h4></header>
+          <p class="meaning">Evaluates several expressions and keeps the last value; also separates declarations.</p>
+          <pre><code>(a = 5, b = 10, a + b)     // → 15
+let x = 1, y = 2;          // declare two variables at once</code></pre>
+          <p class="where"><b>Used in:</b> Operator Lab — comma expression demo; also used when declaring groups of variables in <code>script.js</code>.</p>
+          <p class="demo"><b>Example:</b> <code>(2, 7, 9)</code> → <output>9</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">...</span><h4>Spread</h4></header>
+          <p class="meaning">Copies all properties of one object/array into another (“spread them out”).</p>
+          <pre><code>const marksObject = { english, mathematics, science, computer, social };
+studentDatabase[upperKey] = { ...marksObject, percentage: pct };</code></pre>
+          <p class="where"><b>Used in:</b> saving a newly calculated student into the database without rewriting every mark.</p>
+          <p class="demo"><b>Example:</b> <code>{ ...{a:1}, b:2 }</code> → <output>{ a: 1, b: 2 }</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">?.</span><h4>Optional chaining</h4></header>
+          <p class="meaning">Safe access: if the value is null/undefined the whole expression becomes <code>undefined</code> instead of crashing.</p>
+          <pre><code>studentDatabase["GHOST"]?.percentage   // undefined — no error!</code></pre>
+          <p class="where"><b>Used in:</b> search results — reads marks of a found student safely.</p>
+          <p class="demo"><b>Example:</b> <code>missing?.percentage</code> → <output>undefined</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">??</span><h4>Nullish coalescing</h4></header>
+          <p class="meaning">Gives the right-hand value only when the left side is <code>null</code> or <code>undefined</code>.</p>
+          <pre><code>const pct = studentDatabase[key]?.percentage ?? "not found";</code></pre>
+          <p class="where"><b>Used in:</b> search — shows “not found” instead of “undefined”.</p>
+          <p class="demo"><b>Example:</b> <code>null ?? "default"</code> → <output>"default"</output> &nbsp;·&nbsp; <code>0 ?? 9</code> → <output>0</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Precedence &amp; type coercion</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">⚙</span><h4>Operator precedence</h4></header>
+          <p class="meaning">JavaScript follows rules: <code>* / %</code> run before <code>+ −</code>, and <code>&amp;&amp;</code> runs before <code>||</code>. Parentheses <code>( )</code> always win.</p>
+          <pre><code>2 + 3 * 4            // 14  — multiplication first
+(2 + 3) * 4          // 20  — parentheses first
+(total * 100) / 500  // × before ÷ → left to right</code></pre>
+          <p class="where"><b>Used in:</b> the percentage formula relies on precedence — <code>(total * 100) / 500</code>.</p>
+          <p class="demo"><b>Example:</b> <code>10 - 2 + 3</code> → <output>11</output> (equal precedence, left to right)</p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">⇄</span><h4>Type coercion</h4></header>
+          <p class="meaning">Values change type automatically: <code>+</code> often joins text, while <code>− * /</code> force numbers.</p>
+          <pre><code>"5" + 2     // "52"  — string joined
+"5" - 2     // 3     — string converted to number
+10 / "5"    // 2     — division converts
+(english &lt; 40) + (mathematics &lt; 40)  // true → 1, false → 0</code></pre>
+          <p class="where"><b>Used in:</b> counting failed subjects by adding booleans; Operator Lab shows every case live.</p>
+          <p class="demo"><b>Example:</b> <code>"10" * "5"</code> → <output>50</output></p>
+        </article>
+      </div>
+
+      <!-- ==================== PART B : STRINGS ==================== -->
+      <h3 class="part-title part-b">Part B · Strings &amp; Template Literals</h3>
+
+      <h4 class="cat-title">Creating &amp; joining strings</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">' '</span><h4>String creation</h4></header>
+          <p class="meaning">Text can be written with single quotes, double quotes or backticks.</p>
+          <pre><code>const a = 'Aarav Sharma';
+const b = "Aarav Sharma";
+const c = `Aarav Sharma`;   // backticks also allow ${…}</code></pre>
+          <p class="where"><b>Used in:</b> sample database names, messages and every report line in <code>script.js</code>.</p>
+          <p class="demo"><b>Example:</b> <code>typeof a</code> → <output>"string"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">+</span><h4>String concatenation</h4></header>
+          <p class="meaning">Joining strings with <code>+</code> (and appending with <code>+=</code>).</p>
+          <pre><code>allStudentNames += ", " + name;
+const message = "Hello, " + name + "!"</code></pre>
+          <p class="where"><b>Used in:</b> appends each analysed student to the class list; builds search messages.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav" + " " + "Sharma"</code> → <output>"Aarav Sharma"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">` ${ }`</span><h4>Template literals</h4></header>
+          <p class="meaning">Backticks let you embed expressions inside <code>${ }</code> — the cleanest way to build reports.</p>
+          <pre><code>const reportHTML = `
+  &lt;h3&gt;${name.toUpperCase()}&lt;/h3&gt;
+  &lt;p&gt;Total: ${total} / 500&lt;/p&gt;
+  &lt;p&gt;Average: ${average.toFixed(2)}&lt;/p&gt;
+`;</code></pre>
+          <p class="where"><b>Used in:</b> the entire result card, name-analysis rows, search results and all Operator Lab outputs.</p>
+          <p class="demo"><b>Example:</b> <code>`Score: ${84.6}%`</code> → <output>Score: 84.6%</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Length &amp; character access</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">.length</span><h4>String length</h4></header>
+          <p class="meaning">Counts the characters in a string.</p>
+          <pre><code>cleanName.length</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis shows the character count; also validates that the name is not empty.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav".length</code> → <output>5</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">[ ]</span><h4>Character access</h4></header>
+          <p class="meaning">Square brackets fetch the character at a position (counting from 0).</p>
+          <pre><code>cleanName[0]        // first character
+cleanName[1]        // second character</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — shows the first and second characters of the student name.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav"[1]</code> → <output>"a"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.charAt()</span><h4>charAt</h4></header>
+          <p class="meaning">Returns the character at a position (safer-looking alternative to brackets).</p>
+          <pre><code>cleanName.charAt(0)</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — first letter of the student name.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav".charAt(0)</code> → <output>"A"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.charCodeAt()</span><h4>charCodeAt</h4></header>
+          <p class="meaning">Returns the numeric character code (ASCII/Unicode) of a character.</p>
+          <pre><code>cleanName.charCodeAt(0)</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — shows the code of the first letter.</p>
+          <p class="demo"><b>Example:</b> <code>"A".charCodeAt(0)</code> → <output>65</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Changing case &amp; cleaning text</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">ABC</span><h4>toUpperCase()</h4></header>
+          <p class="meaning">Converts every letter to UPPERCASE (does not change the original string).</p>
+          <pre><code>cleanName.toUpperCase()
+searchKey = term.trim().toUpperCase();   // case-insensitive search</code></pre>
+          <p class="where"><b>Used in:</b> result card header, Name Analysis, and search (database keys are uppercase).</p>
+          <p class="demo"><b>Example:</b> <code>"aarav".toUpperCase()</code> → <output>"AARAV"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">abc</span><h4>toLowerCase()</h4></header>
+          <p class="meaning">Converts every letter to lowercase.</p>
+          <pre><code>cleanName.toLowerCase()
+const slug = name.replaceAll(" ", "-").toLowerCase();</code></pre>
+          <p class="where"><b>Used in:</b> result card (lowercase name) and the URL-style “slug” in the report footer.</p>
+          <p class="demo"><b>Example:</b> <code>"SNEHA".toLowerCase()</code> → <output>"sneha"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.trim()</span><h4>trim()</h4></header>
+          <p class="meaning">Removes spaces from <strong>both</strong> ends of a string.</p>
+          <pre><code>const cleanName = rawName.trim();</code></pre>
+          <p class="where"><b>Used in:</b> every calculation and search — “ Aarav ” becomes “Aarav” before anything else happens.</p>
+          <p class="demo"><b>Example:</b> <code>"  Aarav  ".trim()</code> → <output>"Aarav"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">⇤</span><h4>trimStart()</h4></header>
+          <p class="meaning">Removes spaces only from the beginning (left side).</p>
+          <pre><code>rawName.trimStart()</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — shows the difference between raw and cleaned input.</p>
+          <p class="demo"><b>Example:</b> <code>"  Hi ".trimStart()</code> → <output>"Hi "</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">⇥</span><h4>trimEnd()</h4></header>
+          <p class="meaning">Removes spaces only from the end (right side).</p>
+          <pre><code>rawName.trimEnd()</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — paired with <code>trimStart()</code> to show both directions.</p>
+          <p class="demo"><b>Example:</b> <code>" Hi  ".trimEnd()</code> → <output>" Hi"</output></p>
+        </article>
+      </div>
+
+      <h4 class="cat-title">Cutting, replacing &amp; searching</h4>
+      <div class="concept-grid">
+
+        <article class="concept-card">
+          <header><span class="symbol">.slice()</span><h4>slice()</h4></header>
+          <p class="meaning">Extracts part of a string (start index included, end excluded). Negative counts from the end.</p>
+          <pre><code>cleanName.slice(0, 5)     // first 5 characters
+cleanName.slice(-6)       // last 6 characters</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — shows the first 5 characters and the last 6 characters.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav Sharma".slice(0, 5)</code> → <output>"Aarav"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.substring()</span><h4>substring()</h4></header>
+          <p class="meaning">Extracts text between two positions (similar to slice, but negatives are ignored).</p>
+          <pre><code>cleanName.substring(0, 5)</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — compared side-by-side with <code>slice()</code> using the same indexes.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav Sharma".substring(7, 13)</code> → <output>"Sharma"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.replace()</span><h4>replace()</h4></header>
+          <p class="meaning">Replaces the <strong>first</strong> matching text with new text.</p>
+          <pre><code>cleanName.replace(" ", "-")   // first space only</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — builds a hyphenated version of the name.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav Sharma".replace(" ", "-")</code> → <output>"Aarav-Sharma"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.replaceAll()</span><h4>replaceAll()</h4></header>
+          <p class="meaning">Replaces <strong>every</strong> matching text.</p>
+          <pre><code>const tidy = rawName.trim().replaceAll("  ", " "); // fix double spaces</code></pre>
+          <p class="where"><b>Used in:</b> name cleaning before calculation, and the Name Analysis “double-space fixer”.</p>
+          <p class="demo"><b>Example:</b> <code>"A  B".replaceAll(" ", "_")</code> → <output>"A__B"</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.includes()</span><h4>includes()</h4></header>
+          <p class="meaning">True when the text contains the given substring.</p>
+          <pre><code>const partialHit = allStudentNames.toUpperCase().includes(searchKey);</code></pre>
+          <p class="where"><b>Used in:</b> Search — partial name matching (e.g. “sneha” finds “Sneha Iyer”).</p>
+          <p class="demo"><b>Example:</b> <code>"Sneha Iyer".includes("Iyer")</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.indexOf()</span><h4>indexOf()</h4></header>
+          <p class="meaning">Returns the position of the first match, or −1 if not found.</p>
+          <pre><code>cleanName.indexOf(" ")     // where the first space sits</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — position of the space (handy for splitting first/last name).</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav Sharma".indexOf("Sharma")</code> → <output>6</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.startsWith()</span><h4>startsWith()</h4></header>
+          <p class="meaning">True when the string begins with the given text.</p>
+          <pre><code>cleanName.startsWith("A")</code></pre>
+          <p class="where"><b>Used in:</b> Operator / Strings lab — quick check of the first letter (after uppercasing).</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav".startsWith("Aa")</code> → <output>true</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">.split()</span><h4>split()</h4></header>
+          <p class="meaning">Cuts a string into an <strong>array</strong> using a separator.</p>
+          <pre><code>const parts = cleanName.split(" ");
+const firstName = parts[0] ?? "—";
+const lastName  = parts[parts.length - 1] ?? "—";</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis — separates first name and last name; also counts the words.</p>
+          <p class="demo"><b>Example:</b> <code>"Aarav Sharma".split(" ")</code> → <output>["Aarav", "Sharma"]</output></p>
+        </article>
+
+        <article class="concept-card">
+          <header><span class="symbol">🔒</span><h4>String immutability</h4></header>
+          <p class="meaning">Strings never change in place — every “modification” returns a <strong>new</strong> string.</p>
+          <pre><code>let word = "abc";
+word[0] = "z";       // does nothing!
+word                 // still "abc"
+const newWord = word.toUpperCase();  // new string "ABC"</code></pre>
+          <p class="where"><b>Used in:</b> Name Analysis &amp; lab — the original input is always kept; upper/lower/trim results are new strings.</p>
+          <p class="demo"><b>Example:</b> <code>"abc"[0] = "z"; "abc"</code> → <output>"abc"</output></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRESENTATION SCRIPT LINK
+    ============================================================ -->
+    <section class="panel panel-dark">
+      <div class="panel-head">
+        <h2>7 · Presentation Script</h2>
+        <p>A short, ready-to-read script for the classroom presentation is saved next to this page as
+          <code>presentation-script.md</code> — it walks the audience through both topics using this live app.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Smart Student Performance Analyzer · Educational project · HTML + CSS + Vanilla JavaScript</p>
+      <p class="footer-topics">Topics covered: <strong>Operators</strong> · <strong>Strings &amp; Template Literals</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
